@@ -6,7 +6,7 @@ const { getPool } = require('./db.js');
 const { requireRole, jsonOnly } = require('./auth.js');
 const { createMailTransport, mailFromAddress } = require('./mailer.js');
 
-const INBOX = () => process.env.CONTACT_TO || 'connectfrescony@gmail.com';
+const INBOX = () => process.env.CONTACT_TO || 'info@frescony.uk';
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const oneLine = (value) => String(value).replace(/[\r\n\t]+/g, ' ');
 const linkFor = (id) => `${(process.env.SITE_URL || 'https://frescony.uk').replace(/\/+$/, '')}/admin/enquiries?id=${id}`;

@@ -21,7 +21,7 @@ function createMailTransport(env = process.env) {
 
 /** The address emails are sent from (must be one the SMTP account may send as). */
 function mailFromAddress(env = process.env) {
-  return env.CONTACT_FROM || env.SMTP_USER || env.CONTACT_TO || 'connectfrescony@gmail.com';
+  return env.CONTACT_FROM || env.SMTP_USER || env.CONTACT_TO || 'info@frescony.uk';
 }
 
 // Plain addresses only: no names, no lists, nothing that could inject extra headers.

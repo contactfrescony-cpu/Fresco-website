@@ -39,7 +39,7 @@ When the enquiry is saved, the visitor sees a sending indicator while the server
 
 ### Email
 
-The server emails each enquiry to `CONTACT_TO` (default `connectfrescony@gmail.com`) with the visitor's address as Reply-To. Set the SMTP details of the sending mailbox in `.env` (see `.env.example`) or the host's environment:
+The server emails each enquiry to `CONTACT_TO` (default `info@frescony.uk`) with the visitor's address as Reply-To. Set the SMTP details of the sending mailbox in `.env` (see `.env.example`) or the host's environment:
 
 ```sh
 SMTP_HOST=smtp.example.com
@@ -47,7 +47,7 @@ SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=website@frescony.uk
 SMTP_PASS=<app password>
-CONTACT_TO=connectfrescony@gmail.com
+CONTACT_TO=info@frescony.uk
 ```
 
 Restart the server after changing these. Without `SMTP_HOST` the enquiry is still saved (the Enquiries page shows "Email not set up"); only when neither SMTP nor the database is configured does the form fall back to opening the visitor's email app with the enquiry pre-filled. The endpoint validates fields, has a hidden spam honeypot and allows 5 enquiries per IP per 15 minutes.

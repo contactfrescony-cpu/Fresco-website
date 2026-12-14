@@ -8,7 +8,7 @@
 //
 // Configure with environment variables (or a .env file next to server.js):
 //   SMTP_HOST, SMTP_PORT (default 587), SMTP_SECURE ("true" for port 465),
-//   SMTP_USER, SMTP_PASS, CONTACT_TO (default connectfrescony@gmail.com), CONTACT_FROM (default SMTP_USER)
+//   SMTP_USER, SMTP_PASS, CONTACT_TO (default info@frescony.uk), CONTACT_FROM (default SMTP_USER)
 // With neither SMTP nor the database set up, the endpoint answers 503 and the page opens an email draft instead.
 
 const express = require('express');
@@ -47,7 +47,7 @@ function countryOf(req) {
 
 function createContactRouter(env = process.env) {
   const router = express.Router();
-  const to = env.CONTACT_TO || 'connectfrescony@gmail.com';
+  const to = env.CONTACT_TO || 'info@frescony.uk';
   const from = env.CONTACT_FROM || env.SMTP_USER || to;
   const transporter = createMailTransport(env);
 

@@ -10,7 +10,7 @@ const { buildEnquiryEmail } = require('../server/enquiry-email.js');
 test('email templates escape customer content and route replies correctly', () => {
   const enquiry = { id: 12, company: '<script>alert(1)</script>', email: 'customer@example.com', phone: '+44123456789', purpose: 'Sampling', message: '<img src=x onerror=alert(1)>' };
   const team = buildEnquiryEmail('team', enquiry);
-  assert.equal(team.to, process.env.CONTACT_TO || 'connectfrescony@gmail.com');
+  assert.equal(team.to, process.env.CONTACT_TO || 'info@frescony.uk');
   assert.equal(team.replyTo.address, enquiry.email);
   assert.ok(!team.html.includes('<script>'));
   assert.ok(!team.html.includes('<img src=x'));
